@@ -149,7 +149,7 @@ function nav(active = '') {
     const accountArea = guest
         ? link('/signin', 'Sign in', 'account-btn') + link('/signup', 'Sign up', 'account-btn signup')
         : link('/messages', img(assets.messages, '', '') + '<span>Messages</span>') +
-          link('/profile', img(assets.profile, '', '') + '<span>Profile</span>');
+        link('/profile', img(assets.profile, '', '') + '<span>Profile</span>');
 
     return `<header class="header ${guest ? 'guest' : ''}">${link('/', '<span>fr</span><span>ie</span><span>nd</span><span>s.</span>', 'logo')}<nav class="nav" aria-label="Main navigation">${navItems}</nav><div class="account">${accountArea}</div></header>`;
 }
@@ -330,10 +330,10 @@ function details(type, id) {
                         <p>${isEvent ? 'Date &amp; time: TBA' : item.members + ' members'}</p>
                         <p>${isEvent ? item.location : 'Carleton campus community'}</p>
                         ${joined
-                            ? `<b>✓ ${isEvent ? 'Registered' : 'Joined'}</b><p>${isEvent ? 'Follow updates and meet other attendees below.' : 'Meet other members and start a conversation below.'}</p>`
-                            : isEvent
-                                ? '<p style="font-size:15px">Register your interest; final event details are pending.</p>'
-                                : ''}
+            ? `<b>✓ ${isEvent ? 'Registered' : 'Joined'}</b><p>${isEvent ? 'Follow updates and meet other attendees below.' : 'Meet other members and start a conversation below.'}</p>`
+            : isEvent
+                ? '<p style="font-size:15px">Register your interest; final event details are pending.</p>'
+                : ''}
                         ${button(isEvent ? 'register' : 'join', joined ? (isEvent ? 'Cancel interest' : 'Leave group') : (isEvent ? 'Register interest' : 'Join group'), 'primary full', id)}
                     </div>
                     ${isEvent ? button('save', state.saved.includes(id) ? 'Saved event' : 'Save event', 'full flat save-detail', id) : ''}
@@ -344,8 +344,8 @@ function details(type, id) {
                 <p>${item.about}</p>
             </div>
             ${joined
-                ? discussion(item, isEvent)
-                : `<div class="panel extra"><h3>${isEvent ? 'Who can attend?' : 'Recent group activity'}</h3><p>${isEvent ? 'Open to Carleton students. Come along and meet new people.' : item.activity}</p></div>`}
+            ? discussion(item, isEvent)
+            : `<div class="panel extra"><h3>${isEvent ? 'Who can attend?' : 'Recent group activity'}</h3><p>${isEvent ? 'Open to Carleton students. Come along and meet new people.' : item.activity}</p></div>`}
         </div>
     `);
 }
@@ -356,12 +356,12 @@ function discussion(item, isEvent) {
             'Event host · Pinned update|' + (item.id === 'breakfast' ? 'Breakfast details will be announced here. Feel free to introduce yourself.' : 'Event details will be announced here. Feel free to introduce yourself.'),
             'Alex · Student|Looking forward to meeting everyone!',
             'Maya · Student|Is anyone else planning to come on their own?'
-          ]
+        ]
         : [
             'Group admin · Pinned update|' + (item.id === 'study' ? 'Share your courses and upcoming exams to find a study partner.' : 'Meet other members and make plans.'),
             'Alex · Student|Anyone studying for an upcoming exam?',
             'Maya · Student|I’m looking for someone to review notes with.'
-          ];
+        ];
 
     const initialPanels = initial.map(x => {
         const [author, text] = x.split('|');
@@ -426,8 +426,8 @@ function auth(signup = false) {
                 <p class="error" role="alert" id="auth-error"></p>
                 <button class="auth-btn" type="submit">${signup ? 'Create account' : 'Sign in'}</button>
                 ${signup
-                    ? link('/signin', 'Already have an account?')
-                    : link('/reset', 'Forgot password?') + link('/signup', 'Create an account', 'auth-btn secondary')}
+            ? link('/signin', 'Already have an account?')
+            : link('/reset', 'Forgot password?') + link('/signup', 'Create an account', 'auth-btn secondary')}
             </form>
         </main>
     `;
@@ -500,13 +500,12 @@ function settings() {
         ? `<label>Display name</label><input class="form-input" name="name" value="${esc(state.profile.name === 'Your name' ? '' : state.profile.name)}">
            <label>Email address</label><input class="form-input" type="email" name="email">
            <label>Password</label><input class="form-input" type="password" name="password">`
-        : `<label class="check"><input type="checkbox" name="option" ${state.settings[settingsTab] ? 'checked' : ''}>${
-            settingsTab === 'Privacy'
-                ? 'Show my profile to other students'
-                : settingsTab === 'Notifications'
-                    ? 'Receive event and group updates'
-                    : 'Show suggested friends'
-          }</label>`;
+        : `<label class="check"><input type="checkbox" name="option" ${state.settings[settingsTab] ? 'checked' : ''}>${settingsTab === 'Privacy'
+            ? 'Show my profile to other students'
+            : settingsTab === 'Notifications'
+                ? 'Receive event and group updates'
+                : 'Show suggested friends'
+        }</label>`;
 
     return `
         <div class="page">

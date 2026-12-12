@@ -156,6 +156,24 @@ select:focus-visible {
 .nav a {
     height: 54px;
     white-space: nowrap;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 7px;
+    transition:
+        transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        color 260ms ease,
+        text-decoration-color 260ms ease;
+}
+
+.nav a:hover,
+.nav a:focus-visible {
+    transform: translateY(-3px);
+}
+
+.nav a:not(.active):hover,
+.nav a:not(.active):focus-visible {
+    text-decoration-color: currentColor;
 }
 
 .nav a.active {
@@ -182,6 +200,18 @@ select:focus-visible {
     font-size: 12px;
     font-weight: bold;
     gap: 2px;
+}
+
+.account a:not(.account-btn) {
+    transition:
+        transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        filter 260ms ease;
+}
+
+.account a:not(.account-btn):hover,
+.account a:not(.account-btn):focus-visible {
+    transform: translateY(-3px);
+    filter: drop-shadow(0 3px 4px #40242140);
 }
 
 .account img {
@@ -512,7 +542,7 @@ select:focus-visible {
     padding-top: 31px;
 }
 
-.discover-home > h1 {
+.discover-home>h1 {
     font-size: 96px;
     margin-left: 75px;
     color: #4a3a3a;
@@ -715,6 +745,16 @@ select:focus-visible {
     text-align: center;
     font-family: 'Doto', 'Courier New', monospace;
     letter-spacing: -2px;
+    transition:
+        transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        background-color 260ms ease,
+        box-shadow 260ms ease;
+}
+
+.join-friends:hover,
+.join-friends:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 18px #45241f4a;
 }
 
 /* Toolbars, Events & Groups Pages */
@@ -792,8 +832,8 @@ select:focus-visible {
     width: 1310px;
 }
 
-.discover-page .main > h1,
-.discover-page .main > .subtitle {
+.discover-page .main>h1,
+.discover-page .main>.subtitle {
     margin-left: 41px;
 }
 
@@ -926,8 +966,13 @@ select:focus-visible {
     margin-top: 36px;
 }
 
-.discussion > section {
+.discussion>section {
     padding: 24px;
+}
+
+.discussion>section:nth-child(2) {
+    background-size: 100% 112%;
+    background-repeat: no-repeat;
 }
 
 .discussion .panel {
@@ -1068,7 +1113,7 @@ select:focus-visible {
     margin: 0 0 12px;
 }
 
-.support > .subtitle {
+.support>.subtitle {
     font-size: 20px;
     margin-bottom: 35px;
 }
@@ -1461,7 +1506,7 @@ img[data-missing] {
         padding: 10px 20px 28px;
     }
 
-    .discover-home > h1 {
+    .discover-home>h1 {
         margin-left: 0;
         font-size: 46px;
     }
@@ -1647,8 +1692,8 @@ img[data-missing] {
         gap: 5px;
     }
 
-    .discover-page .main > h1,
-    .discover-page .main > .subtitle {
+    .discover-page .main>h1,
+    .discover-page .main>.subtitle {
         margin-left: 0;
     }
 
@@ -1786,5 +1831,17 @@ img[data-missing] {
     .tabbar {
         gap: 20px;
         font-size: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .account a:not(.account-btn) {
+        transition: ;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .join-friends {
+        transition: ;
     }
 }

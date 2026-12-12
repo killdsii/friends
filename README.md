@@ -1,2 +1,2 @@
-# friends
-make friends at carleton
+# friends.
+
